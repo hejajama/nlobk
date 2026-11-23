@@ -413,7 +413,7 @@ double Inthelperf_lo_theta(double theta, void* p)
         double n02 = helper->solver->GetDipole()->InterpolateN(X, shifted_rapidity);
         double n12 = helper->solver->GetDipole()->InterpolateN(Y, shifted_rapidity);
 
-        // -S02 S12 + S01 written in terms of N to avoid cancellations when N is small
+        // -S02 S12 + S01 written in terms of N to improve precision when N is small (large gamma)
         double dipole = n02 + n12 - n02*n12 - N_r;
 
         return helper->solver->Kernel_lo(r, z, theta) * dipole;
@@ -616,7 +616,7 @@ double BKSolver::Kernel_lo(double r, double z, double theta)
     // If double logs are resummed, set coefficient of log^2 term to 0
     double dlog =  resum_dlog ? 0 : 1;
 
-    double k1fin = lo_kernel * Alphas(alphas_scale) * NC / (4.0*M_PI) 
+    double k1fin =  SQR(Alphas(alphas_scale))*NC/(2.0*M_PI*M_PI) * SQR( r / (X*Y)) * NC / (4.0*M_PI) 
                     * (
                     67.0/9.0 - SQR(M_PI)/3.0 - 10.0/9.0 * NF/NC
                     - dlog*2.0 * 2.0*std::log( X/r ) * 2.0*std::log( Y/r )
