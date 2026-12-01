@@ -59,13 +59,14 @@ int main(int argc, char* argv[])
     {
         cout <<"-ic FILE filename: set initial condition (default: MV)" << endl;
         cout << "-ic PARAM qsqr anomalous_dimension ln(e_c)" << endl; 
-        cout << "-order [n]lo[_resum_dlog][_resum_slog]: select kernel and resummation of double and single logs" << endl; 
+        cout << "-order lo|lo_resum_dlog|lo_resum_dlog_slog|nlo|nlo_resum_dlog|nlo_resum_dlog_slog|lo_kcbk: select kernel and resummation of double and single logs" << endl;
+        cout << "       lo_kcbk: LO BK with kinematical constraint (Euler method, step 0.05)" << endl;
         cout << "-maxy yval" << endl;
         cout << "-output filename_to_save_data" << endl;
         cout << "-rc smallest,parent,parent_beta,fixed: set running coupling" << endl;
         cout << "-resumrc smallest,parent: running coupling scheme for resummation" << endl;
         cout << "-nlorc parent,smallest: running coupling scheme for as^2 terms" << endl;
-        cout << "-lo: solve LO BK" << endl;
+        cout << "-Ksub K: constant K_sub in the single log resummation (default 0.65)" << endl;
         cout << "-nf nf: set number of quark flavors" << endl;
         cout << "-nolimit: do not force N>=0" << endl;
         cout << "-dndy: print dn/dy at initial condition and exit" << endl;
@@ -190,6 +191,15 @@ int main(int argc, char* argv[])
         {
             string v = string(argv[i+1]);
             if (v=="lo") config::Order = config::LO;
+            else if (v=="lo_kcbk")
+            {
+                // LO BK with kinematical constraint (KCBK, 1708.06557 Eq. 165).
+                // Nonlocal in rapidity, so requires explicit Euler steps
+                config::Order = config::LO;
+                config::KINEMATICAL_CONSTRAINT = true;
+                config::EULER_METHOD = true;
+                config::DE_SOLVER_STEP = 0.05;
+            }
             else if (v=="lo_resum_dlog") config::Order = config::LO_RESUM_DLOG;
             else if (v=="lo_resum_dlog_slog") config::Order = config::LO_RESUM_DLOG_SLOG;
             else if (v=="nlo") config::Order = config::NLO;
