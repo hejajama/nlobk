@@ -224,7 +224,7 @@ int Dipole::Save(std::string filename)
     out << "###" << std::scientific << std::setprecision(15) <<
         rvals[1]/rvals[0]  << endl;   // rmultiplier
     out << "###" << RPoints() << endl;
-    out << "###0.01" << endl;   // x0
+    out << "###" << std::scientific << std::setprecision(15) << ic->X0() << endl;   // x0
 
     for (int yind=0; yind<=YPoints(); yind++)
     {

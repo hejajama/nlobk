@@ -40,6 +40,7 @@ int main(int argc, char* argv[])
     string today = ctime(&start);
     string output = "output.dat";
     double maxy=10;
+    double x0=1;   // Bjorken x at the initial condition, saved to the output file
     
     char *hostname = new char[500];
     gethostname(hostname, 500);
@@ -62,6 +63,7 @@ int main(int argc, char* argv[])
         cout << "-order lo|lo_resum_dlog|lo_resum_dlog_slog|nlo|nlo_resum_dlog|nlo_resum_dlog_slog|lo_kcbk: select kernel and resummation of double and single logs" << endl;
         cout << "       lo_kcbk: LO BK with kinematical constraint (Euler method, step 0.05)" << endl;
         cout << "-maxy yval" << endl;
+        cout << "-x0 x0: Bjorken x at the initial condition, written to the output file (default 1)" << endl;
         cout << "-output filename_to_save_data" << endl;
         cout << "-rc smallest,parent,parent_beta,fixed: set running coupling" << endl;
         cout << "-resumrc smallest,parent: running coupling scheme for resummation" << endl;
@@ -108,6 +110,8 @@ int main(int argc, char* argv[])
             output = argv[i+1];
         else if (string(argv[i])=="-maxy")
             maxy = StrToReal(argv[i+1]);
+        else if (string(argv[i])=="-x0")
+            x0 = StrToReal(argv[i+1]);
         else if (string(argv[i])=="-rc")
         {
             if (string(argv[i+1])=="parent")
@@ -230,6 +234,7 @@ int main(int argc, char* argv[])
         cerr << "Initial condition was not set!" << endl;
         return -1;
     }
+    ic->SetX0(x0);
     if ( (config::RC_LO == FIXED_LO and config::RC_NLO != FIXED_NLO)
         or (config::RC_NLO == FIXED_NLO and config::RC_LO != FIXED_LO) )
     {

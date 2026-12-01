@@ -33,6 +33,7 @@ nlobk -ic PARAM 0.2 1 0 -order nlo_resum_dlog_slog -rc smallest -maxy 10 -output
 | `-ic FILE filename` | Read the initial condition from a file with two columns: `r` [GeV^-1] and `N(r)`. Lines starting with `#` are ignored. Values outside the tabulated range are frozen (N=0 below, N=1 above). | — |
 | `-order ORDER` | Evolution kernel, see below. | `nlo_resum_dlog_slog` |
 | `-maxy Y` | Evolve up to rapidity `Y`. | 10 |
+| `-x0 x0` | Bjorken x at the initial condition (y=0). Only written to the output file header, does not affect the evolution. | 1 |
 | `-output filename` | Output file. Written also after every rapidity step, so partial results survive an interrupted run. | `output.dat` |
 | `-rc SCHEME` | Running coupling scheme for the LO kernel: `balitsky`, `parent`, `parent_beta` (parent dipole, beta term explicit), `smallest`, `fixed`, `guillaume` (1708.06557). | `balitsky` |
 | `-nlorc SCHEME` | Running coupling for the alpha_s^2 terms: `smallest`, `parent`. | `smallest` |
@@ -71,7 +72,7 @@ The output file uses the same format as rbk and AmplitudeLib. After `#` comment 
 ###minr
 ###r multiplier (r_{i+1}/r_i)
 ###number of r points
-###x0 (always 0.01)
+###x0 (set with -x0)
 ###y_0
 N(r_0, y_0)
 N(r_1, y_0)
